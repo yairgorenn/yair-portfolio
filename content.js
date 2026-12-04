@@ -24,7 +24,7 @@ const portfolio = {
     expertise: ['Technical Expertise', 'תחומי ידע טכניים'],
     projectsNav: ['Projects', 'פרויקטים'],
     projects: ['Selected Projects', 'פרויקטים נבחרים'],
-    projectIntro: ['Selected engineering projects and other areas of work.', 'פרויקטים הנדסיים נבחרים ותחומי עיסוק נוספים.'],
+    projectIntro: ['Projects in industrial control, machine vision and software development.', 'פרויקטים בבקרה תעשייתית, ראייה ממוחשבת ופיתוח תוכנה.'],
     category: ['Project area', 'תחום פרויקט'],
     project: ['Personal project', 'פרויקט אישי'],
     projectOverview: ['Project Overview', 'סקירת הפרויקט'],
@@ -296,26 +296,6 @@ const portfolio = {
           ]
         }
       ]
-    },
-    {
-      type: 'category',
-      title: ['Industrial PLC & Machine Control', 'בקרי PLC ובקרת מכונות'],
-      description: ['Development, troubleshooting and integration of industrial control systems.', 'פיתוח, איתור תקלות ושילוב של מערכות בקרה תעשייתיות.']
-    },
-    {
-      type: 'category',
-      title: ['Machine Vision Applications', 'יישומי ראייה ממוחשבת'],
-      description: ['Vision-based inspection, measurement and quality control in industrial environments.', 'בדיקה, מדידה ובקרת איכות בסביבות תעשייתיות בעזרת מערכות ראייה.']
-    },
-    {
-      type: 'category',
-      title: ['Python Automation & Data Processing', 'אוטומציה ועיבוד נתונים ב־Python'],
-      description: ['Software tools for automating engineering and business processes.', 'כלי תוכנה לאוטומציה של תהליכים הנדסיים ועסקיים.']
-    },
-    {
-      type: 'category',
-      title: ['PLC, Software & Device Integration', 'שילוב בקרי PLC, תוכנה והתקנים'],
-      description: ['Connecting industrial controllers, software applications and external devices.', 'חיבור בין בקרים תעשייתיים, יישומי תוכנה והתקנים חיצוניים.']
     }
   ],
   technologies: [
