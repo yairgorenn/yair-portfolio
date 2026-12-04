@@ -12,6 +12,7 @@ const portfolio = {
     discipline: ['Industrial Automation - Control Systems - Software Development', 'אוטומציה תעשייתית - מערכות בקרה - פיתוח תוכנה'],
     lede: ['Combining industrial automation, engineering and software to develop practical solutions for real-world challenges.', 'אני משלב אוטומציה תעשייתית, הנדסה ותוכנה כדי לפתח פתרונות מעשיים לאתגרים בשטח.'],
     explore: ['View Projects', 'צפייה בפרויקטים'],
+    heroWork: ['Production line, robotic handling and machine vision', 'קו ייצור, טיפול רובוטי בחלקים וראייה ממוחשבת'],
     aboutNav: ['About', 'אודות'],
     about: ['About Me', 'עליי'],
     bio: ["I work in industrial automation and control, with hands-on experience in PLC programming, motion control, machine vision, industrial communication, and machine integration.","אני עוסק באוטומציה ובבקרה תעשייתית, עם ניסיון מעשי בתכנות PLC, בבקרת תנועה, בראייה ממוחשבת, בתקשורת תעשייתית ובשילוב מערכות במכונות."],
