@@ -244,6 +244,11 @@ html[dir=rtl] .project-stats dd { text-align: right; }
 #precision-punching .project-cover img { aspect-ratio: 16 / 9; object-fit: contain; }
 #precision-punching .project-stats { margin-block: 1rem; }
 #precision-punching .project-stats dd { font-size: clamp(1rem, 2.1vw, 1.35rem); }
+#flexible-robotic-automation .project-stats { margin-block: 1rem; }
+#flexible-robotic-automation .project-stats dd {
+  font-size: clamp(.95rem, 2.1vw, 1.25rem);
+  overflow-wrap: anywhere;
+}
 .project-comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

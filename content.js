@@ -296,6 +296,103 @@ const portfolio = {
           ]
         }
       ]
+    },
+    {
+      "type": "project",
+      "id": "flexible-robotic-automation",
+      "featured": true,
+      "label": [
+        "Industrial Engineering Project",
+        "פרויקט הנדסי תעשייתי"
+      ],
+      "title": [
+        "Flexible Robotic Automation & Machine Vision",
+        "אוטומציה רובוטית גמישה וראייה ממוחשבת"
+      ],
+      "description": [
+        "A collaborative machine development project combining flexible part feeding, machine vision and robotics to handle parts with different shapes, sizes, colors and optical properties.",
+        "פרויקט משותף לפיתוח מכונה המשלבת הזנה גמישה, ראייה ממוחשבת ורובוטיקה לטיפול בחלקים בעלי צורות, מידות, צבעים ומאפיינים אופטיים שונים."
+      ],
+      "image": "./assets/flexible-robotics/robot_operation.jpg",
+      "imageAlt": [
+        "Industrial robot feeding parts inside the machine",
+        "רובוט תעשייתי מזין חלקים בתוך המכונה"
+      ],
+      "highlights": [
+        {
+          "value": "3",
+          "label": [
+            "Industrial robots",
+            "רובוטים תעשייתיים"
+          ]
+        },
+        {
+          "value": "3",
+          "label": [
+            "OMRON FH vision systems",
+            "מערכות ראייה OMRON FH"
+          ]
+        },
+        {
+          "value": "AnyFeeder",
+          "label": [
+            "Flexible feeding",
+            "הזנה גמישה"
+          ]
+        },
+        {
+          "value": [
+            "End-to-end",
+            "מתחילה ועד סיום"
+          ],
+          "label": [
+            "Engineering involvement",
+            "מעורבות בפיתוח ההנדסי"
+          ]
+        }
+      ],
+      "problem": [
+        "The machine had to handle several product variants, including transparent parts. Differences in shape and size affected feeding and handling, while color and transparency affected how the cameras could recognize each part and determine its orientation.",
+        "המכונה נדרשה לטפל בכמה סוגי מוצרים, לרבות חלקים שקופים. השוני בצורה ובמידות השפיע על ההזנה ועל הטיפול בחלקים, ואילו הצבע והשקיפות השפיעו על יכולת המצלמות לזהות את החלק ולקבוע את הכיוון שלו."
+      ],
+      "solution": [
+        "The team chose an AnyFeeder for flexible feeding and integrated three OMRON FH vision systems to identify parts and determine their orientation. Backlighting helped detect transparent parts, and a servo set the required angular position. Three robots carried out picking, handling, unloading and sorting. The systems were integrated with the PLC and operator HMI as one machine.",
+        "הצוות בחר ב־AnyFeeder להזנה גמישה ושילב שלוש מערכות ראייה OMRON FH לזיהוי החלקים והכיוון שלהם. תאורה אחורית סייעה בזיהוי חלקים שקופים, וסרוו הביא את החלק לזווית הנדרשת. שלושה רובוטים ביצעו איסוף, טיפול, פריקה ומיון. המערכות שולבו עם הבקר ומסך המפעיל במכונה אחת."
+      ],
+      "equipment": [
+        "Industrial Robotics",
+        "OMRON FH",
+        "AnyFeeder",
+        "Machine Vision",
+        "Servo Positioning",
+        "PLC",
+        "HMI"
+      ],
+      "role": [
+        "I programmed all three robots and all three vision systems, helped develop the PLC and HMI software, and took part in the engineering and integration of the machine from the initial stages through completion.",
+        "כתבתי את התוכנה לכל שלושת הרובוטים ולכל שלוש מערכות הראייה. סייעתי בפיתוח תוכנות הבקר ומסך המפעיל והשתתפתי בפיתוח ההנדסי ובאינטגרציה של המכונה מתחילת הפרויקט ועד סופו."
+      ],
+      "images": [
+        {
+          "src": "./assets/flexible-robotics/anyfeeder.jpg",
+          "alt": [
+            "AnyFeeder tray presenting transparent parts for pickup",
+            "מגש AnyFeeder המציג חלקים שקופים לאיסוף"
+          ]
+        },
+        {
+          "src": "./assets/flexible-robotics/transparent_part_backlighting.jpg",
+          "alt": [
+            "Backlit station for detecting transparent parts",
+            "תחנה עם תאורה אחורית לזיהוי חלקים שקופים"
+          ]
+        }
+      ],
+      "video": {
+        "url": "https://youtu.be/i9Wv9SZ6q4w",
+        "poster": "./assets/flexible-robotics/robot_operation.jpg",
+        "autoplay": false
+      }
     }
   ],
   technologies: [

@@ -119,9 +119,10 @@ function projectResults(results, translated) {
   const stats = element('dl', '', 'project-stats');
   for (const { value, label } of results) {
     const metric = element('div');
-    const number = element('dd', value);
-    number.dir = 'ltr';
-    metric.append(element('dt', translated(label)), number);
+    const localized = Array.isArray(value);
+    const display = element('dd', localized ? translated(value) : value);
+    display.dir = localized ? 'auto' : 'ltr';
+    metric.append(element('dt', translated(label)), display);
     stats.append(metric);
   }
   return stats;
@@ -266,7 +267,7 @@ function projectCard(project, translated, expanded) {
   }
   if (role) details.append(element('h4', translated(copy.projectRole)), element('p', translated(role)));
   if (!project.featured && images?.length) details.append(projectGallery(images, translated));
-  if (id && !project.comparison) details.append(videoPreview(id, video.poster || images?.[0]?.src || project.image, title, translated));
+  if (id && !project.comparison) details.append(videoPreview(id, video.poster || images?.[0]?.src || project.image, title, translated, video.autoplay));
   card.append(details);
   return card;
 }
