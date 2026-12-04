@@ -84,6 +84,7 @@ const portfolio = {
     {
       "type": "project",
       "id": "precision-punching",
+      "label": ["Industrial Engineering Project", "פרויקט הנדסי תעשייתי"],
       "featured": true,
       "title": [
         "High-Speed Precision Punching & Vision Control",

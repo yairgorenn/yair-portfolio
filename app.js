@@ -161,7 +161,7 @@ function projectComparison(comparison, translated) {
 function projectCard(project, translated, expanded) {
   const card = element('article', '', project.featured ? 'project project-featured' : 'project');
   if (project.id) card.id = project.id;
-  const label = project.type === 'category' ? copy.category : copy.project;
+  const label = project.label ?? (project.type === 'category' ? copy.category : copy.project);
   const title = translated(project.title);
   card.append(
     element('span', translated(label), 'card-index'),
