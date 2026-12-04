@@ -11,12 +11,12 @@ const portfolio = {
     portfolio: ['Personal portfolio', 'אתר אישי'],
     discipline: ['Industrial Automation - Control Systems - Software Development', 'אוטומציה תעשייתית - מערכות בקרה - פיתוח תוכנה'],
     lede: ['Combining industrial automation, engineering and software to develop practical solutions for real-world challenges.', 'אני משלב אוטומציה תעשייתית, הנדסה ותוכנה כדי לפתח פתרונות מעשיים לאתגרים בשטח.'],
-    explore: ['Explore project areas', 'לתחומי הפרויקטים'],
+    explore: ['View Projects', 'צפייה בפרויקטים'],
     aboutNav: ['About', 'אודות'],
     about: ['About Me', 'עליי'],
     bio: ["I work in industrial automation and control, with hands-on experience in PLC programming, motion control, machine vision, industrial communication, and machine integration.","אני עוסק באוטומציה ובבקרה תעשייתית, עם ניסיון מעשי בתכנות PLC, בבקרת תנועה, בראייה ממוחשבת, בתקשורת תעשייתית ובשילוב מערכות במכונות."],
     systems: ["I look at each machine as a complete system: mechanics, electrical hardware, controls, and software. I learn new technologies independently and develop practical solutions from the initial idea through to a working system.","אני מסתכל על כל מכונה כמערכת שלמה הכוללת מכניקה, חשמל, בקרה ותוכנה. אני לומד טכנולוגיות חדשות באופן עצמאי ומפתח פתרונות מעשיים משלב הרעיון ועד למערכת עובדת."],
-    software: ["I develop software in Python, C#, Java, and VB.NET. I also use modern AI tools to support software development and help solve technical problems.","אני מפתח תוכנה ב־Python, ב־C#, ב־Java וב־VB.NET, ומשתמש גם בכלי בינה מלאכותית עדכניים כדי לסייע בפיתוח תוכנה ובפתרון בעיות טכניות."],
+    software: ["I develop software solutions primarily using Python, integrating databases, APIs, hardware, and industrial systems. I also use AI tools to improve development efficiency and solve technical problems.","אני מפתח פתרונות תוכנה בעיקר באמצעות Python, תוך שילוב מסדי נתונים, ממשקי API, חומרה ומערכות תעשייתיות. אני משתמש גם בכלי בינה מלאכותית כדי לייעל את תהליכי הפיתוח ולפתור בעיות טכניות."],
     philosophy: ["My Philosophy","הגישה שלי"],
     sharing: ["I believe that sharing knowledge, discoveries, and practical solutions strengthens our own understanding and helps others move forward.","אני מאמין ששיתוף ידע, תגליות ופתרונות מעשיים מעמיק את ההבנה שלנו ועוזר לאחרים להתקדם."],
     motto: ["There is no need to reinvent the wheel when we can learn from one another and build something better.","אין צורך להמציא את הגלגל מחדש כשאפשר ללמוד זה מזה ולבנות משהו טוב יותר."],
@@ -37,7 +37,7 @@ const portfolio = {
     projectArchitecture: ['System Architecture', 'ארכיטקטורת המערכת'],
     projectOutputs: ['Processing outputs', 'תוצרי העיבוד'],
     projectResults: ['Results', 'תוצאות'],
-    projectSnapshot: ['Dashboard snapshot', 'נתוני צילום מצב מהדשבורד'],
+    projectSnapshot: ['Historical results from a dashboard snapshot', 'נתונים היסטוריים מתוך צילום מצב של הדשבורד'],
     projectTechnologies: ['Technologies', 'טכנולוגיות'],
     projectRole: ['My Role', 'התפקיד שלי'],
     projectFullImage: ['Open full-size image', 'פתיחת התמונה בגודל מלא'],
@@ -194,6 +194,103 @@ const portfolio = {
       }
     },
     {
+      "type": "project",
+      "id": "flexible-robotic-automation",
+      "featured": true,
+      "label": [
+        "Industrial Engineering Project",
+        "פרויקט הנדסי תעשייתי"
+      ],
+      "title": [
+        "Flexible Robotic Automation & Machine Vision",
+        "אוטומציה רובוטית גמישה וראייה ממוחשבת"
+      ],
+      "description": [
+        "A collaborative machine development project combining flexible part feeding, machine vision and robotics to handle parts with different shapes, sizes, colors and optical properties.",
+        "פרויקט משותף לפיתוח מכונה המשלבת הזנה גמישה, ראייה ממוחשבת ורובוטיקה לטיפול בחלקים בעלי צורות, מידות, צבעים ומאפיינים אופטיים שונים."
+      ],
+      "image": "./assets/flexible-robotics/robot_operation.jpg",
+      "imageAlt": [
+        "Industrial robot feeding parts inside the machine",
+        "רובוט תעשייתי מזין חלקים בתוך המכונה"
+      ],
+      "highlights": [
+        {
+          "value": "3",
+          "label": [
+            "Industrial robots",
+            "רובוטים תעשייתיים"
+          ]
+        },
+        {
+          "value": "3",
+          "label": [
+            "OMRON FH vision systems",
+            "מערכות ראייה OMRON FH"
+          ]
+        },
+        {
+          "value": "AnyFeeder",
+          "label": [
+            "Flexible feeding",
+            "הזנה גמישה"
+          ]
+        },
+        {
+          "value": [
+            "End-to-end",
+            "מתחילה ועד סיום"
+          ],
+          "label": [
+            "Engineering involvement",
+            "מעורבות בפיתוח ההנדסי"
+          ]
+        }
+      ],
+      "problem": [
+        "The machine had to handle several product variants, including transparent parts. Differences in shape and size affected feeding and handling, while color and transparency affected how the cameras could recognize each part and determine its orientation.",
+        "המכונה נדרשה לטפל בכמה סוגי מוצרים, לרבות חלקים שקופים. השוני בצורה ובמידות השפיע על ההזנה ועל הטיפול בחלקים, ואילו הצבע והשקיפות השפיעו על יכולת המצלמות לזהות את החלק ולקבוע את הכיוון שלו."
+      ],
+      "solution": [
+        "The team chose an AnyFeeder for flexible feeding and integrated three OMRON FH vision systems to identify parts and determine their orientation. Backlighting helped detect transparent parts, and a servo set the required angular position. Three robots carried out picking, handling, unloading and sorting. The systems were integrated with the PLC and operator HMI as one machine.",
+        "הצוות בחר ב־AnyFeeder להזנה גמישה ושילב שלוש מערכות ראייה OMRON FH לזיהוי החלקים והכיוון שלהם. תאורה אחורית סייעה בזיהוי חלקים שקופים, וסרוו הביא את החלק לזווית הנדרשת. שלושה רובוטים ביצעו איסוף, טיפול, פריקה ומיון. המערכות שולבו עם הבקר ומסך המפעיל במכונה אחת."
+      ],
+      "equipment": [
+        "Industrial Robotics",
+        "OMRON FH",
+        "AnyFeeder",
+        "Machine Vision",
+        "Servo Positioning",
+        "PLC",
+        "HMI"
+      ],
+      "role": [
+        "I programmed all three robots and all three vision systems, helped develop the PLC and HMI software, and took part in the engineering and integration of the machine from the initial stages through completion.",
+        "כתבתי את התוכנה לכל שלושת הרובוטים ולכל שלוש מערכות הראייה. סייעתי בפיתוח תוכנות הבקר ומסך המפעיל והשתתפתי בפיתוח ההנדסי ובאינטגרציה של המכונה מתחילת הפרויקט ועד סופו."
+      ],
+      "images": [
+        {
+          "src": "./assets/flexible-robotics/anyfeeder.jpg",
+          "alt": [
+            "AnyFeeder tray presenting transparent parts for pickup",
+            "מגש AnyFeeder המציג חלקים שקופים לאיסוף"
+          ]
+        },
+        {
+          "src": "./assets/flexible-robotics/transparent_part_backlighting.jpg",
+          "alt": [
+            "Backlit station for detecting transparent parts",
+            "תחנה עם תאורה אחורית לזיהוי חלקים שקופים"
+          ]
+        }
+      ],
+      "video": {
+        "url": "https://youtu.be/i9Wv9SZ6q4w",
+        "poster": "./assets/flexible-robotics/robot_operation.jpg",
+        "autoplay": false
+      }
+    },
+    {
       type: 'project',
       featured: true,
       title: ['AI-Powered Purchase Order Automation', 'אוטומציה של הזמנות רכש בעזרת בינה מלאכותית'],
@@ -296,103 +393,6 @@ const portfolio = {
           ]
         }
       ]
-    },
-    {
-      "type": "project",
-      "id": "flexible-robotic-automation",
-      "featured": true,
-      "label": [
-        "Industrial Engineering Project",
-        "פרויקט הנדסי תעשייתי"
-      ],
-      "title": [
-        "Flexible Robotic Automation & Machine Vision",
-        "אוטומציה רובוטית גמישה וראייה ממוחשבת"
-      ],
-      "description": [
-        "A collaborative machine development project combining flexible part feeding, machine vision and robotics to handle parts with different shapes, sizes, colors and optical properties.",
-        "פרויקט משותף לפיתוח מכונה המשלבת הזנה גמישה, ראייה ממוחשבת ורובוטיקה לטיפול בחלקים בעלי צורות, מידות, צבעים ומאפיינים אופטיים שונים."
-      ],
-      "image": "./assets/flexible-robotics/robot_operation.jpg",
-      "imageAlt": [
-        "Industrial robot feeding parts inside the machine",
-        "רובוט תעשייתי מזין חלקים בתוך המכונה"
-      ],
-      "highlights": [
-        {
-          "value": "3",
-          "label": [
-            "Industrial robots",
-            "רובוטים תעשייתיים"
-          ]
-        },
-        {
-          "value": "3",
-          "label": [
-            "OMRON FH vision systems",
-            "מערכות ראייה OMRON FH"
-          ]
-        },
-        {
-          "value": "AnyFeeder",
-          "label": [
-            "Flexible feeding",
-            "הזנה גמישה"
-          ]
-        },
-        {
-          "value": [
-            "End-to-end",
-            "מתחילה ועד סיום"
-          ],
-          "label": [
-            "Engineering involvement",
-            "מעורבות בפיתוח ההנדסי"
-          ]
-        }
-      ],
-      "problem": [
-        "The machine had to handle several product variants, including transparent parts. Differences in shape and size affected feeding and handling, while color and transparency affected how the cameras could recognize each part and determine its orientation.",
-        "המכונה נדרשה לטפל בכמה סוגי מוצרים, לרבות חלקים שקופים. השוני בצורה ובמידות השפיע על ההזנה ועל הטיפול בחלקים, ואילו הצבע והשקיפות השפיעו על יכולת המצלמות לזהות את החלק ולקבוע את הכיוון שלו."
-      ],
-      "solution": [
-        "The team chose an AnyFeeder for flexible feeding and integrated three OMRON FH vision systems to identify parts and determine their orientation. Backlighting helped detect transparent parts, and a servo set the required angular position. Three robots carried out picking, handling, unloading and sorting. The systems were integrated with the PLC and operator HMI as one machine.",
-        "הצוות בחר ב־AnyFeeder להזנה גמישה ושילב שלוש מערכות ראייה OMRON FH לזיהוי החלקים והכיוון שלהם. תאורה אחורית סייעה בזיהוי חלקים שקופים, וסרוו הביא את החלק לזווית הנדרשת. שלושה רובוטים ביצעו איסוף, טיפול, פריקה ומיון. המערכות שולבו עם הבקר ומסך המפעיל במכונה אחת."
-      ],
-      "equipment": [
-        "Industrial Robotics",
-        "OMRON FH",
-        "AnyFeeder",
-        "Machine Vision",
-        "Servo Positioning",
-        "PLC",
-        "HMI"
-      ],
-      "role": [
-        "I programmed all three robots and all three vision systems, helped develop the PLC and HMI software, and took part in the engineering and integration of the machine from the initial stages through completion.",
-        "כתבתי את התוכנה לכל שלושת הרובוטים ולכל שלוש מערכות הראייה. סייעתי בפיתוח תוכנות הבקר ומסך המפעיל והשתתפתי בפיתוח ההנדסי ובאינטגרציה של המכונה מתחילת הפרויקט ועד סופו."
-      ],
-      "images": [
-        {
-          "src": "./assets/flexible-robotics/anyfeeder.jpg",
-          "alt": [
-            "AnyFeeder tray presenting transparent parts for pickup",
-            "מגש AnyFeeder המציג חלקים שקופים לאיסוף"
-          ]
-        },
-        {
-          "src": "./assets/flexible-robotics/transparent_part_backlighting.jpg",
-          "alt": [
-            "Backlit station for detecting transparent parts",
-            "תחנה עם תאורה אחורית לזיהוי חלקים שקופים"
-          ]
-        }
-      ],
-      "video": {
-        "url": "https://youtu.be/i9Wv9SZ6q4w",
-        "poster": "./assets/flexible-robotics/robot_operation.jpg",
-        "autoplay": false
-      }
     }
   ],
   technologies: [
@@ -404,14 +404,15 @@ const portfolio = {
         "HMI",
         "PLCopen",
         "Machine Vision",
-        "Motion Control"
+        "Motion Control",
+        "Industrial Robotics"
       ]
     },
     {
       title: ["Software","תוכנה"],
       items: [
         "Python",
-        "C#",
+        "OpenAI API",
         "PostgreSQL",
         "Git",
         "GitHub",

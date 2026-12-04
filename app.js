@@ -88,11 +88,15 @@ function videoPreview(id, poster, title, translated, autoplay = true) {
     player.allowFullscreen = true;
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     player.src = 'https://www.youtube-nocookie.com/embed/' + id + (autoplay ? '?autoplay=1' : '');
-    video.replaceChildren(player);
+    play.replaceWith(player);
     player.focus();
   }, { once: true });
 
-  video.append(play);
+  const fallback = element('a', translated(copy.watchYoutube), 'video-fallback');
+  fallback.href = 'https://www.youtube.com/watch?v=' + id;
+  fallback.target = '_blank';
+  fallback.rel = 'noopener';
+  video.append(play, fallback);
   return video;
 }
 
@@ -259,11 +263,7 @@ function projectCard(project, translated, expanded) {
   }
   if (id && project.comparison) {
     const demo = videoPreview(id, video.poster || project.image, title, translated, video.autoplay);
-    const fallback = element('a', translated(copy.watchYoutube), 'video-fallback');
-    fallback.href = 'https://www.youtube.com/watch?v=' + id;
-    fallback.target = '_blank';
-    fallback.rel = 'noopener';
-    details.append(element('h4', translated(copy.projectDemonstration)), demo, fallback);
+    details.append(element('h4', translated(copy.projectDemonstration)), demo);
   }
   if (role) details.append(element('h4', translated(copy.projectRole)), element('p', translated(role)));
   if (!project.featured && images?.length) details.append(projectGallery(images, translated));
