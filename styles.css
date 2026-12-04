@@ -218,3 +218,28 @@ html[dir=rtl] .project-stats dd { text-align: right; }
 }
 .project-detail-list li + li { margin-block-start: .3rem; }
 .project-featured .project-gallery { max-width: 54rem; }
+
+/* Precision punching comparison */
+#precision-punching .project-cover img { aspect-ratio: 16 / 9; object-fit: contain; }
+#precision-punching .project-stats { margin-block: 1rem; }
+#precision-punching .project-stats dd { font-size: clamp(1rem, 2.1vw, 1.35rem); }
+.project-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.project-comparison figure { margin: 0; min-width: 0; }
+.project-comparison img { aspect-ratio: 16 / 9; object-fit: contain; }
+.project-comparison h5 { font-size: 1rem; margin-block: .6rem .3rem; }
+.project-comparison p, .comparison-note { font-size: .95rem; }
+.project-details .timing-note {
+  margin-block-start: 1rem;
+  padding: .85rem 1rem;
+  border-inline-start: 2px solid var(--blue);
+  background: var(--bg);
+}
+.project-details .comparison-note { margin-block-start: .75rem; }
+.video-fallback { display: inline-block; padding-block: .7rem; color: var(--blue); text-decoration: underline; }
+@media (max-width: 575px) {
+  .project-comparison { grid-template-columns: 1fr; }
+}

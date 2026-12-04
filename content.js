@@ -29,6 +29,9 @@ const portfolio = {
     project: ['Personal project', 'פרויקט אישי'],
     projectOverview: ['Project Overview', 'סקירת הפרויקט'],
     projectChallenge: ['The Challenge', 'האתגר'],
+    projectDemonstration: ['Demonstration', 'הדגמה'],
+    projectComparison: ['Camera triggering comparison', 'השוואת שיטות תזמון הצילום'],
+    watchYoutube: ['Watch on YouTube', 'צפייה ב־YouTube'],
     projectFeatures: ['Key Features', 'יכולות מרכזיות'],
     projectApproach: ['Engineering Approach', 'תהליך הפיתוח'],
     projectArchitecture: ['System Architecture', 'ארכיטקטורת המערכת'],
@@ -78,6 +81,117 @@ const portfolio = {
     }
   ],
   projects: [
+    {
+      "type": "project",
+      "id": "precision-punching",
+      "featured": true,
+      "title": [
+        "High-Speed Precision Punching & Vision Control",
+        "מערכת חירור מדויקת במהירות גבוהה עם בקרת ראייה"
+      ],
+      "description": [
+        "A collaborative control, servo and vision solution for punch-position correction on a drip-irrigation production line operating at up to 250 m/min.",
+        "פתרון משולב של בקרה, סרוו וראייה לתיקון מיקום החירור בקו ייצור טפטפות במהירות של עד 250 מטר לדקה, שפותח בעבודת צוות."
+      ],
+      "cardTags": [
+        "PLC",
+        "Servo Motion",
+        "Timestamp",
+        "Machine Vision"
+      ],
+      "image": "./assets/precision-punching/production_line.jpg",
+      "imageAlt": [
+        "High-speed drip-irrigation production line",
+        "קו ייצור טפטפות במהירות גבוהה"
+      ],
+      "highlights": [
+        {
+          "value": "250 m/min",
+          "label": [
+            "Production speed demonstrated",
+            "מהירות הייצור שהודגמה"
+          ]
+        },
+        {
+          "value": "1 ms → 1 µs",
+          "label": [
+            "Nominal timing resolution",
+            "רזולוציית תזמון נומינלית"
+          ]
+        },
+        {
+          "value": "1000×",
+          "label": [
+            "Finer nominal timing resolution",
+            "רזולוציית תזמון נומינלית עדינה יותר"
+          ]
+        },
+        {
+          "value": "Vision",
+          "label": [
+            "Closed-loop position correction",
+            "תיקון מיקום בחוג סגור"
+          ]
+        }
+      ],
+      "problem": [
+        "Accurate punch positioning at high line speed requires synchronization between material movement, camera acquisition and the punching mechanism. Conventional camera triggering through a scan-based PNP output was tied to a 1 ms PLC cycle, limiting timing granularity.",
+        "שמירה על מיקום חירור מדויק במהירות קו גבוהה דורשת סנכרון בין תנועת החומר, צילום המצלמה ומנגנון החירור. הפעלת המצלמה באמצעות יציאת PNP רגילה הייתה תלויה במחזור סריקה של 1 מילי־שנייה, שהגביל את רזולוציית התזמון."
+      ],
+      "solution": [
+        "The team integrated hardware timestamp-based camera triggering with a nominal 1 µs timing resolution, synchronized servo motion and electronic cam-based punching. Machine vision feeds back position measurements for longitudinal and lateral correction of the punch position, forming a closed-loop system. Hardware-timed output reduces dependence on the PLC scan cycle while the PLC and servo system coordinate the punching motion.",
+        "בפיתוח שולב תזמון צילום חומרתי באמצעות Timestamp ברזולוציה נומינלית של 1 מיקרו־שנייה, לצד תנועת סרוו מסונכרנת וחירור באמצעות Cam אלקטרוני. מערכת הראייה מחזירה מדידות מיקום לתיקון החירור לאורך ולרוחב הקו, בחוג סגור. התזמון החומרתי מצמצם את התלות במחזור סריקת הבקר, בזמן שמערכות הבקרה והסרוו מתאמות את תנועת החירור."
+      ],
+      "timingNote": [
+        "The 1 ms to 1 µs comparison describes nominal output timing resolution. It does not establish a measured punching tolerance or a 1000× improvement in mechanical accuracy, and it does not mean the entire PLC program runs at 1 µs. Actual accuracy also depends on calibration, latency, mechanics, vision and motion performance.",
+        "ההשוואה בין 1 מילי־שנייה ל־1 מיקרו־שנייה מתייחסת לרזולוציית תזמון נומינלית של היציאה. היא אינה מדידה של טולרנס החירור או שיפור פי 1,000 בדיוק המכני, ואינה אומרת שתוכנת הבקר כולה רצה במחזור של מיקרו־שנייה. הדיוק בפועל תלוי גם בכיול, בהשהיות, במכניקה ובביצועי הראייה והתנועה."
+      ],
+      "comparison": [
+        {
+          "title": [
+            "Previous method — scan-based trigger",
+            "השיטה הקודמת — תזמון לפי סריקת הבקר"
+          ],
+          "description": [
+            "PNP camera output tied to a 1 ms PLC cycle. Demonstrated at 230 m/min.",
+            "הפעלת מצלמה דרך יציאת PNP התלויה במחזור בקר של 1 ms. הודגמה ב־230 מטר לדקה."
+          ],
+          "src": "./assets/precision-punching/vision_standard_230.jpg",
+          "alt": [
+            "Vision display with original captions for scan-based PNP triggering at 230 m/min",
+            "מסך Vision עם הכיתוב המקורי של צילום באמצעות יציאת PNP ב־230 מטר לדקה"
+          ]
+        },
+        {
+          "title": [
+            "New method — hardware timestamp",
+            "השיטה החדשה — Timestamp חומרתי"
+          ],
+          "description": [
+            "Hardware-timed camera triggering with nominal 1 µs resolution. Demonstrated at 250 m/min.",
+            "תזמון צילום חומרתי ברזולוציה נומינלית של 1 µs. הודגם ב־250 מטר לדקה."
+          ],
+          "src": "./assets/precision-punching/vision_timestamp_250.jpg",
+          "alt": [
+            "Vision display with original hardware timestamp captions at 250 m/min",
+            "מסך Vision עם הכיתוב המקורי של תזמון צילום חומרתי ב־250 מטר לדקה"
+          ]
+        }
+      ],
+      "comparisonNote": [
+        "The demonstrations were recorded at different speeds, 230 and 250 m/min. These frames illustrate the two triggering methods and are not a controlled accuracy experiment.",
+        "ההדגמות צולמו במהירויות שונות, 230 ו־250 מטר לדקה. התמונות ממחישות את שתי שיטות התזמון ואינן ניסוי מבוקר למדידת דיוק."
+      ],
+      "role": [
+        "I participated in the engineering development from the initial stages through integration and system testing, contributing to the combined control, servo, cam and vision solution. This was a collaborative engineering project.",
+        "הייתי שותף לפיתוח ההנדסי מתחילתו ועד סופו, מהשלבים הראשונים דרך האינטגרציה ועד בדיקות המערכת, תוך תרומה לפתרון המשולב של בקרה, סרוו, Cam וראייה ממוחשבת. זהו פרויקט הנדסי שפותח בעבודת צוות."
+      ],
+      "video": {
+        "url": "https://youtu.be/jtHIjyRHP7s",
+        "poster": "./assets/precision-punching/production_line.jpg",
+        "autoplay": false
+      }
+    },
     {
       type: 'project',
       featured: true,

@@ -72,7 +72,7 @@ function projectImage({ src, alt }, translated) {
   return image;
 }
 
-function videoPreview(id, poster, title, translated) {
+function videoPreview(id, poster, title, translated, autoplay = true) {
   const video = element('div', '', 'project-video');
   const play = element('button', '', 'video-preview');
   play.type = 'button';
@@ -87,7 +87,7 @@ function videoPreview(id, poster, title, translated) {
     player.allow = 'autoplay; encrypted-media; picture-in-picture';
     player.allowFullscreen = true;
     player.referrerPolicy = 'strict-origin-when-cross-origin';
-    player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+    player.src = 'https://www.youtube-nocookie.com/embed/' + id + (autoplay ? '?autoplay=1' : '');
     video.replaceChildren(player);
     player.focus();
   }, { once: true });
@@ -140,6 +140,24 @@ function projectGallery(images, translated) {
   return gallery;
 }
 
+function projectComparison(comparison, translated) {
+  const grid = element('div', '', 'project-comparison');
+  for (const item of comparison) {
+    const figure = element('figure');
+    const link = element('a');
+    link.href = item.src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', translated(copy.projectFullImage) + ': ' + translated(item.title));
+    link.append(projectImage(item, translated));
+    const caption = element('figcaption');
+    caption.append(element('h5', translated(item.title)), element('p', translated(item.description)));
+    figure.append(link, caption);
+    grid.append(figure);
+  }
+  return grid;
+}
+
 function projectCard(project, translated, expanded) {
   const card = element('article', '', project.featured ? 'project project-featured' : 'project');
   if (project.id) card.id = project.id;
@@ -152,8 +170,32 @@ function projectCard(project, translated, expanded) {
   if (project.subtitle) card.append(element('p', translated(project.subtitle), 'project-subtitle'));
   card.append(element('p', translated(project.description)));
 
+  if (project.cardTags?.length) {
+    const tags = element('ul', '', 'chips');
+    tags.append(...project.cardTags.map(name => {
+      const tag = element('li', name);
+      tag.dir = 'ltr';
+      return tag;
+    }));
+    card.append(tags);
+  }
+  if (project.highlights?.length) card.append(projectResults(project.highlights, translated));
+
   // Keep the original single-image field usable alongside the new gallery.
-  if (project.image) card.append(projectImage({ src: project.image, alt: project.imageAlt }, translated));
+  if (project.image) {
+    const image = projectImage({ src: project.image, alt: project.imageAlt }, translated);
+    if (project.comparison) {
+      const link = element('a', '', 'project-cover');
+      link.href = project.image;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('aria-label', translated(copy.projectFullImage) + ': ' + title);
+      link.append(image);
+      card.append(link);
+    } else {
+      card.append(image);
+    }
+  }
 
   const { overview, problem, solution, features, approach, architecture, results, equipment, role, images, video } = project;
   const id = youtubeId(video?.url);
@@ -186,6 +228,15 @@ function projectCard(project, translated, expanded) {
     details.append(element('h4', translated(heading)), list);
   }
 
+  if (project.timingNote) details.append(element('p', translated(project.timingNote), 'timing-note'));
+  if (project.comparison?.length) {
+    details.append(
+      element('h4', translated(copy.projectComparison)),
+      projectComparison(project.comparison, translated),
+      element('p', translated(project.comparisonNote), 'comparison-note')
+    );
+  }
+
   if (architecture) {
     details.append(element('h4', translated(copy.projectArchitecture)), projectArchitecture(architecture, translated));
   }
@@ -205,9 +256,17 @@ function projectCard(project, translated, expanded) {
     }));
     details.append(element('h4', translated(project.featured ? copy.projectTechnologies : copy.projectEquipment)), list);
   }
+  if (id && project.comparison) {
+    const demo = videoPreview(id, video.poster || project.image, title, translated, video.autoplay);
+    const fallback = element('a', translated(copy.watchYoutube), 'video-fallback');
+    fallback.href = 'https://www.youtube.com/watch?v=' + id;
+    fallback.target = '_blank';
+    fallback.rel = 'noopener';
+    details.append(element('h4', translated(copy.projectDemonstration)), demo, fallback);
+  }
   if (role) details.append(element('h4', translated(copy.projectRole)), element('p', translated(role)));
   if (!project.featured && images?.length) details.append(projectGallery(images, translated));
-  if (id) details.append(videoPreview(id, video.poster || images?.[0]?.src || project.image, title, translated));
+  if (id && !project.comparison) details.append(videoPreview(id, video.poster || images?.[0]?.src || project.image, title, translated));
   card.append(details);
   return card;
 }
