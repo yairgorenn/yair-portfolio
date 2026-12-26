@@ -83,6 +83,59 @@ const portfolio = {
   ],
   projects: [
     {
+      type: 'project',
+      id: 'sysmac-ai',
+      featured: true,
+      label: ['Independent Engineering Project', 'פרויקט הנדסי עצמאי'],
+      title: ['SYSMAC AI', 'SYSMAC AI'],
+      subtitle: [
+        'From engineering requirements to 3D machine simulation',
+        'מדרישות הנדסיות לסימולציה תלת-ממדית של מכונה'
+      ],
+      description: [
+        'How do you cut moving material into 360\u00a0mm lengths without stopping the feed? I built SYSMAC AI to turn engineering requirements into control software. In this demo, I used it to develop and test the machine logic, operator screen and synchronized motion together in Sysmac\u00a0Studio simulation.',
+        'איך חותכים חומר למקטעים של 360\u00a0מ״מ בלי לעצור את ההזנה? פיתחתי את SYSMAC AI כדי לתרגם דרישות הנדסיות לתוכנת בקרה. בהדגמה השתמשתי בכלי לפיתוח לוגיקת המכונה, מסך המפעיל ובקרת התנועה, ובדקתי איך הם עובדים יחד בסימולציה של Sysmac\u00a0Studio.'
+      ],
+      video: {
+        url: 'https://youtu.be/TYk-lVU5cTE',
+        poster: './assets/sysmac-ai/flying-shear.jpg',
+        placement: 'cover',
+        title: ['SYSMAC AI - Flying Shear 3D simulation', 'SYSMAC AI - סימולציה תלת-ממדית של מכונת חיתוך בתנועה'],
+        autoplay: true
+      },
+      overview: [
+        'I combined OpenAI Codex with a Python SDK I developed for OMRON Sysmac\u00a0Studio projects. The tool uses technical manuals, tested templates and programming conventions I have refined over more than 20 years in industrial automation.',
+        'שילבתי את OpenAI Codex עם ערכת פיתוח ב-Python שבניתי לעבודה עם פרויקטים של OMRON Sysmac\u00a0Studio. הכלי נעזר בספרות היצרן, בתבניות שבדקתי ובמוסכמות תכנות שגיבשתי במשך יותר מ-20 שנות עבודה באוטומציה תעשייתית.'
+      ],
+      problem: [
+        'In the Flying Shear simulation, material advances at 100\u00a0mm/s. The cutting carriage must match its speed while the blade cuts, then return in time for the next cut. Three servo axes coordinate the feed, carriage and blade.',
+        'בסימולציית Flying Shear החומר נע במהירות של 100\u00a0מ״מ לשנייה. עגלת החיתוך צריכה לנוע במהירות החומר בזמן שהסכין חותכת, ואז לחזור בזמן לחיתוך הבא. שלושה צירי סרוו אחראים להזנה, לתנועת העגלה ולהפעלת הסכין.'
+      ],
+      solution: [
+        'I used MC_MoveLink to synchronize the carriage with the feed. The project combines Ladder and Structured Text for an NX102 controller, a bilingual NA12 operator interface and a 3D model that shows material advancing and being cut. The project compiled successfully and I tested the components together in Sysmac\u00a0Studio simulation.',
+        'השתמשתי ב-MC_MoveLink לסנכרון העגלה עם ציר ההזנה. הפרויקט משלב תוכנת Ladder ו-ST לבקר NX102, מסך מפעיל NA12 בעברית ובאנגלית ומודל תלת-ממדי שממחיש את תנועת החומר והחיתוך. הפרויקט עבר קומפילציה בהצלחה ובדקתי את כל הרכיבים יחד בסימולציה של Sysmac\u00a0Studio.'
+      ],
+      features: [
+        [
+          'Generate and edit PLC logic, reusable function blocks and HMI variable mappings from natural-language requirements.',
+          'יצירה ועריכה של לוגיקת בקרה, בלוקים לשימוש חוזר ומיפוי משתנים בין הבקר למסך על סמך דרישות בשפה טבעית.'
+        ],
+        [
+          'Trace variable reads and writes in supported project structures, compare revisions and run automated regression checks.',
+          'איתור מקומות קריאה וכתיבה של משתנים במבני הפרויקט הנתמכים, השוואת גרסאות והרצת בדיקות רגרסיה אוטומטיות.'
+        ],
+        [
+          'Search 25 OMRON manuals covering over 11,000 indexed pages. Source references distinguish manufacturer guidance from my own engineering notes and test results.',
+          'חיפוש מקומי ב-25 מדריכים של OMRON הכוללים יותר מ-11,000 עמודים מאונדקסים. הפניות למקור עוזרות להבחין בין הנחיות היצרן, הניסיון שלי ותוצאות הבדיקות.'
+        ]
+      ],
+      equipment: ['Python', 'OpenAI Codex', 'Sysmac\u00a0Studio', 'NX102', 'NA12', 'EtherCAT', 'MC_MoveLink', 'C# Shape Scripts'],
+      role: [
+        'I built the tool and defined the hardware configuration, axes and mechanical relationships for the demo. I guided the generation of the PLC program, operator interface and simulation scripts, reviewed the output and directed corrections. Testing was limited to simulation. The engineer remains responsible for design, testing and final approval. SYSMAC AI is my independent project and has no official OMRON endorsement.',
+        'פיתחתי את הכלי והגדרתי להדגמה את תצורת החומרה, הצירים והקשרים המכניים. הנחיתי את המערכת ביצירת תוכנת הבקר, מסך המפעיל וקוד הסימולציה, בדקתי את התוצרים והנחיתי את התיקונים. הבדיקות נערכו בסימולציה בלבד. האחריות לתכנון, לבדיקות ולאישור הסופי נשארת בידי המהנדס. SYSMAC AI הוא פיתוח עצמאי שלי ללא אישור רשמי מטעם OMRON.'
+      ]
+    },
+    {
       "type": "project",
       "id": "precision-punching",
       "label": ["Industrial Engineering Project", "פרויקט הנדסי תעשייתי"],

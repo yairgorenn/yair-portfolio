@@ -175,6 +175,14 @@ function projectCard(project, translated, expanded) {
   if (project.subtitle) card.append(element('p', translated(project.subtitle), 'project-subtitle'));
   card.append(element('p', translated(project.description)));
 
+  const { video } = project;
+  const id = youtubeId(video?.url);
+  const coverVideo = video?.placement === 'cover';
+  if (id && coverVideo) {
+    const videoTitle = video.title ? translated(video.title) : title;
+    card.append(videoPreview(id, video.poster, videoTitle, translated, video.autoplay));
+  }
+
   if (project.cardTags?.length) {
     const tags = element('ul', '', 'chips');
     tags.append(...project.cardTags.map(name => {
@@ -202,10 +210,10 @@ function projectCard(project, translated, expanded) {
     }
   }
 
-  const { overview, problem, solution, features, approach, architecture, results, equipment, role, images, video } = project;
-  const id = youtubeId(video?.url);
+  const { overview, problem, solution, features, approach, architecture, results, equipment, role, images } = project;
+  const detailsVideo = id && !coverVideo;
   if (!overview && !problem && !solution && !architecture && !results?.length &&
-      !features?.length && !approach?.length && !equipment?.length && !role && !images?.length && !id) return card;
+      !features?.length && !approach?.length && !equipment?.length && !role && !images?.length && !detailsVideo) return card;
 
   const details = element('details', '', 'project-details');
   details.open = expanded;
@@ -261,13 +269,13 @@ function projectCard(project, translated, expanded) {
     }));
     details.append(element('h4', translated(project.featured ? copy.projectTechnologies : copy.projectEquipment)), list);
   }
-  if (id && project.comparison) {
+  if (detailsVideo && project.comparison) {
     const demo = videoPreview(id, video.poster || project.image, title, translated, video.autoplay);
     details.append(element('h4', translated(copy.projectDemonstration)), demo);
   }
   if (role) details.append(element('h4', translated(copy.projectRole)), element('p', translated(role)));
   if (!project.featured && images?.length) details.append(projectGallery(images, translated));
-  if (id && !project.comparison) details.append(videoPreview(id, video.poster || images?.[0]?.src || project.image, title, translated, video.autoplay));
+  if (detailsVideo && !project.comparison) details.append(videoPreview(id, video.poster || images?.[0]?.src || project.image, title, translated, video.autoplay));
   card.append(details);
   return card;
 }
