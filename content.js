@@ -17,7 +17,9 @@ const portfolio = {
     about: ['About Me', 'עליי'],
     bio: ["I work in industrial automation and control, with hands-on experience in PLC programming, motion control, machine vision, industrial communication, and machine integration.","אני עוסק באוטומציה ובבקרה תעשייתית, עם ניסיון מעשי בתכנות PLC, בבקרת תנועה, בראייה ממוחשבת, בתקשורת תעשייתית ובשילוב מערכות במכונות."],
     systems: ["I look at each machine as a complete system: mechanics, electrical hardware, controls, and software. I learn new technologies independently and develop practical solutions from the initial idea through to a working system.","אני מסתכל על כל מכונה כמערכת שלמה הכוללת מכניקה, חשמל, בקרה ותוכנה. אני לומד טכנולוגיות חדשות באופן עצמאי ומפתח פתרונות מעשיים משלב הרעיון ועד למערכת עובדת."],
-    software: ["I develop software solutions primarily using Python, integrating databases, APIs, hardware, and industrial systems. I also use AI tools to improve development efficiency and solve technical problems.","אני מפתח פתרונות תוכנה בעיקר באמצעות Python, תוך שילוב מסדי נתונים, ממשקי API, חומרה ומערכות תעשייתיות. אני משתמש גם בכלי בינה מלאכותית כדי לייעל את תהליכי הפיתוח ולפתור בעיות טכניות."],
+    software: ["I develop software primarily in Python, integrating databases, APIs, hardware and industrial systems.","אני מפתח פתרונות תוכנה בעיקר באמצעות Python, תוך שילוב מסדי נתונים, ממשקי API, חומרה ומערכות תעשייתיות."],
+    cloudDeployment: ["I have hands-on experience deploying and managing web applications and background services on Railway, including version control and automated deployments through GitHub.","יש לי ניסיון בפריסה ובניהול של יישומי אינטרנט ושירותי רקע בענן באמצעות Railway, כולל ניהול גרסאות ופריסה אוטומטית באמצעות GitHub."],
+    aiTools: ["I also use AI tools to improve development efficiency and solve technical problems.","אני משתמש גם בכלי בינה מלאכותית כדי לייעל את תהליכי הפיתוח ולפתור בעיות טכניות."],
     philosophy: ["My Philosophy","הגישה שלי"],
     sharing: ["I believe that sharing knowledge, discoveries, and practical solutions strengthens our own understanding and helps others move forward.","אני מאמין ששיתוף ידע, תגליות ופתרונות מעשיים מעמיק את ההבנה שלנו ועוזר לאחרים להתקדם."],
     motto: ["There is no need to reinvent the wheel when we can learn from one another and build something better.","אין צורך להמציא את הגלגל מחדש כשאפשר ללמוד זה מזה ולבנות משהו טוב יותר."],
@@ -70,7 +72,8 @@ const portfolio = {
       items: [
         ["Python & Software Development","Python ופיתוח תוכנה"],
         ["Hardware & Software Integration","שילוב חומרה ותוכנה"],
-        ["Data Processing & Automation","עיבוד נתונים ואוטומציה"]
+        ["Data Processing & Automation","עיבוד נתונים ואוטומציה"],
+        ["Cloud Deployment & Service Management","פריסה בענן וניהול שירותים"]
       ]
     },
     {
